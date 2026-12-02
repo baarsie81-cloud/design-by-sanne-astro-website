@@ -3,17 +3,20 @@ import vercel from "@astrojs/vercel";
 import keystatic from "@keystatic/astro";
 import react from "@astrojs/react";
 
+// Keep hosted CMS routes out of the build until GitHub access has been verified.
+const hostedCmsEnabled = false;
+
 const localDevelopment = process.argv[2] === "dev" && process.env.VERCEL !== "1";
 const previewDeployment = process.env.VERCEL_ENV === "preview";
 const productionDeployment = process.env.VERCEL_ENV === "production";
 const githubMode = process.env.KEYSTATIC_MODE === "github";
 const publicGithubMode = process.env.PUBLIC_KEYSTATIC_MODE === "github";
 
-if (!previewDeployment && (githubMode !== publicGithubMode || (productionDeployment && !githubMode))) {
+if (hostedCmsEnabled && !previewDeployment && (githubMode !== publicGithubMode || (productionDeployment && !githubMode))) {
   throw new Error("Voor Keystatic moeten KEYSTATIC_MODE en PUBLIC_KEYSTATIC_MODE beide op github staan op productie.");
 }
 
-const githubCms = githubMode && publicGithubMode && !previewDeployment;
+const githubCms = hostedCmsEnabled && githubMode && publicGithubMode && !previewDeployment;
 if (githubCms && ![
   process.env.KEYSTATIC_GITHUB_CLIENT_ID,
   process.env.KEYSTATIC_GITHUB_CLIENT_SECRET,
