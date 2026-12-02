@@ -23,8 +23,8 @@ const mobileMedia = compact ? "not all" : "(max-width: 620px)";
   <picture class="website-mobile-menu">
     <img data-website-menu-src={asset("menu-mobile")} alt="" width="390" height="680" loading="lazy" decoding="async" />
   </picture>
-  {project.desktopTargets.map((target, index) => <span class="website-target" data-demo-target={index + 1} style={`left:${target.x}%;top:${target.y}%`}></span>)}
-  {project.mobileTargets.map((target, index) => <span class="website-target" data-mobile-target={index + 1} style={`left:${target.x}%;top:${target.y}%`}></span>)}
+  {project.desktopTargets.map((target, index) => <span class="website-target" data-demo-target={index + 1} data-x={target.x} data-y={target.y}></span>)}
+  {project.mobileTargets.map((target, index) => <span class="website-target" data-mobile-target={index + 1} data-x={target.x} data-y={target.y}></span>)}
   <span class="demo-click-ring" data-demo-click-ring></span>
   <svg class="demo-cursor" data-demo-cursor viewBox="0 0 24 28"><path d="M3 2v20l5-5 4 9 4-2-4-8h8L3 2Z" fill="white" stroke="#182025" stroke-width="1.5" stroke-linejoin="round" /></svg>
 </div>
