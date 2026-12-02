@@ -22,6 +22,10 @@ export function initializePortfolioMotion() {
     gallery.dataset.initialized = "true";
     const stage = gallery.querySelector<HTMLElement>("[data-portfolio-stage]")!;
     const projects = Array.from(gallery.querySelectorAll<HTMLElement>("[data-portfolio-project]"));
+    for (const target of gallery.querySelectorAll<HTMLElement>(".website-target")) {
+      target.style.left = `${target.dataset.x}%`;
+      target.style.top = `${target.dataset.y}%`;
+    }
     const selections = Array.from(gallery.querySelectorAll<HTMLButtonElement>("[data-portfolio-select]"));
     const toggle = gallery.querySelector<HTMLButtonElement>("[data-portfolio-toggle]")!;
     const duration = Number(gallery.dataset.duration) || 7500;

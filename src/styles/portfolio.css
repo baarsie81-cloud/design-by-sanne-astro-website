@@ -86,6 +86,10 @@
 .demo-result-count { margin-top: 15px; color: var(--demo-muted); font-size: 11px; }
 .demo-saldo { color: var(--demo-accent); font-weight: 650 !important; }
 .demo-project-progress { display: block; width: 90px; height: 5px; border-radius: 5px; background: #efebe5; }
+.demo-full-table tr:nth-child(1) { --progress: 68%; }
+.demo-full-table tr:nth-child(2) { --progress: 42%; }
+.demo-full-table tr:nth-child(3) { --progress: 18%; }
+.demo-full-table tr:nth-child(4) { --progress: 100%; }
 .demo-project-progress::after { display: block; width: var(--progress); height: 100%; border-radius: inherit; background: #a89480; content: ""; }
 .demo-dbs { --demo-ink: #1c1917; --demo-muted: #78716c; --demo-accent: #8f7d6a; --demo-background: #f6f3ef; --demo-border: #e6e0d8; }
 .demo-dbs .demo-sidebar { background: #181614; color: #f2eee8; }
@@ -98,7 +102,7 @@
 .demo-dbs .demo-metric-icon { background: #efebe5; color: #51483f; }
 .demo-dbs .demo-metric strong { font-family: Georgia, serif; font-weight: 400; }
 .demo-dbs .demo-columns { grid-template-columns: 1.45fr 1fr; }
-.demo-dbs-photo { aspect-ratio: 1.85; background-size: 400% auto; background-position: 97.3% 15%; background-repeat: no-repeat; }
+.demo-dbs-photo { aspect-ratio: 1.85; background-image: url("/assets/designbysanne/project-visuals/klant-projectdashboard.webp"); background-size: 400% auto; background-position: 97.3% 15%; background-repeat: no-repeat; }
 .demo-photo-panel .demo-panel-heading { display: none; }
 .demo-photo-panel .demo-list-line { padding: 8px 14px; }
 .demo-list-line { display: flex; align-items: center; gap: 13px; padding: 10px 14px; }
@@ -118,6 +122,9 @@
 .demo-phase-list { padding: 20px 14px; }
 .demo-phase-list > div { display: grid; grid-template-columns: 85px 1fr 15px; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 11px; }
 .demo-phase-list > div:last-child { margin-bottom: 0; }
+.demo-phase-list > div:nth-child(1) { --bar: 74%; }
+.demo-phase-list > div:nth-child(2) { --bar: 52%; }
+.demo-phase-list > div:nth-child(3) { --bar: 36%; }
 .demo-phase-list i { height: 6px; border-radius: 5px; background: linear-gradient(to right,#8bd232 var(--bar),#eef1ef var(--bar)); }
 .demo-selected-row { background: #f1f8ef; }
 .demo-detail-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
