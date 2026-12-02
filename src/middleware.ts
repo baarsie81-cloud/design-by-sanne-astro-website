@@ -6,14 +6,26 @@ const cookieOptions = { path: "/", secure: true, httpOnly: true, sameSite: "lax"
 
 export const onRequest = defineMiddleware(async ({ request, site, cookies }, next) => {
   const url = new URL(request.url);
-  const path = url.pathname.replace(/\/+$/, "");
-  const isCms = ["/keystatic", apiPath].some(prefix => path === prefix || path.startsWith(`${prefix}/`));
-  if (!isCms || process.env.KEYSTATIC_MODE !== "github") return next();
+  const path = url.pathname;
+  const isApi = path === apiPath || path.startsWith(`${apiPath}/`);
+  const isEditor = path === "/keystatic" || path.startsWith("/keystatic/");
+  if ((!isApi && !isEditor) || process.env.KEYSTATIC_MODE !== "github") return next();
 
   const noStore = { "Cache-Control": "no-store" };
+  let apiRoute = "";
+  if (isApi) {
+    // Match the normalized path used by Keystatic's API handler.
+    try {
+      apiRoute = path.slice(apiPath.length).split("/").map(decodeURIComponent).filter(Boolean).join("/");
+    } catch {
+      return new Response(null, { status: 400, headers: noStore });
+    }
+  }
+
+  const isCallback = apiRoute === "github/oauth/callback";
   if (import.meta.env.PROD && site && url.origin !== site.origin) {
     // The existing GitHub App callback belongs to the canonical production origin.
-    if (path === `${apiPath}/github/oauth/callback` || request.method !== "GET") {
+    if (isCallback || request.method !== "GET") {
       return new Response(null, { status: 400, headers: noStore });
     }
     return new Response(null, {
@@ -22,9 +34,9 @@ export const onRequest = defineMiddleware(async ({ request, site, cookies }, nex
     });
   }
 
-  if (path === `${apiPath}/github/oauth/callback`) {
+  if (isCallback) {
     const expectedState = cookies.get(cookieName)?.value;
-    if (!expectedState || url.searchParams.get("state") !== expectedState) {
+    if (request.method !== "GET" || !expectedState || url.searchParams.get("state") !== expectedState) {
       return new Response("Start de GitHub-aanmelding opnieuw vanuit Keystatic.", {
         status: 400,
         headers: noStore,
@@ -36,7 +48,7 @@ export const onRequest = defineMiddleware(async ({ request, site, cookies }, nex
   const response = await next();
   const headers = new Headers(response.headers);
 
-  if (path === `${apiPath}/github/login` || path === `${apiPath}/github/repo-not-found`) {
+  if (apiRoute === "github/login" || apiRoute === "github/repo-not-found") {
     const location = headers.get("Location");
     if (location?.startsWith("https://github.com/login/oauth/authorize?")) {
       const github = new URL(location);
