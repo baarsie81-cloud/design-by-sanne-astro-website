@@ -9,7 +9,7 @@ export const onRequest = defineMiddleware(async ({ request, site, cookies }, nex
   const path = url.pathname;
   const isApi = path === apiPath || path.startsWith(`${apiPath}/`);
   const isEditor = path === "/keystatic" || path.startsWith("/keystatic/");
-  if ((!isApi && !isEditor) || process.env.KEYSTATIC_MODE !== "github") return next();
+  if ((!isApi && !isEditor) || import.meta.env.PUBLIC_KEYSTATIC_MODE !== "github") return next();
 
   const noStore = { "Cache-Control": "no-store" };
   let apiRoute = "";
