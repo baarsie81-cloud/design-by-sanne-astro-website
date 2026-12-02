@@ -5,3 +5,6 @@ allowBuilds:
 onlyBuiltDependencies:
   - esbuild
   - sharp
+overrides:
+  # execa permits this release, but the normal refresh kept the vulnerable 7.0.6.
+  "execa@5.1.1>cross-spawn": 7.1.0
