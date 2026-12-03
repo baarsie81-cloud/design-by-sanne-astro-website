@@ -3,8 +3,8 @@ import vercel from "@astrojs/vercel";
 import keystatic from "@keystatic/astro";
 import react from "@astrojs/react";
 
-// Keep hosted CMS routes out of the build until GitHub access has been verified.
-const hostedCmsEnabled = false;
+// Keep the hosted CMS disabled on Preview deployments.
+const hostedCmsEnabled = true;
 
 const localDevelopment = process.argv[2] === "dev" && process.env.VERCEL !== "1";
 const previewDeployment = process.env.VERCEL_ENV === "preview";
