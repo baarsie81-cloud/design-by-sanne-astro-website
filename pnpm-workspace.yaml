@@ -7,4 +7,10 @@ onlyBuiltDependencies:
   - sharp
 overrides:
   # execa permits this release, but the normal refresh kept the vulnerable 7.0.6.
-  "execa@5.1.1>cross-spawn": 7.1.0
+  "execa@5.1.1>cross-spawn": 7.1.2
+  "@vercel/nft@1.11.18>glob": 14.0.9
+  "@mapbox/node-pre-gyp@2.0.3>semver": 7.8.6
+  "glob@14.0.9>minimatch": 11.0.25
+  "@vercel/routing-utils@6.6.1>path-to-regexp": 6.3.0
+  "@keystatic/core@0.6.10>minimatch": 11.0.25
+  "rehype-raw@7.0.0>hast-util-raw": 9.2.2
